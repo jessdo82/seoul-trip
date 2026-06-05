@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="首爾趣">
+<meta name="theme-color" content="#faf6ee">
+<title>首爾趣 · Seoul with Snoopy</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23faf6ee'/%3E%3Cg transform='translate(50 54)'%3E%3Cellipse cx='0' cy='10' rx='26' ry='22' fill='%23fff' stroke='%23262626' stroke-width='3'/%3E%3Ccircle cx='0' cy='-14' r='24' fill='%23fff' stroke='%23262626' stroke-width='3'/%3E%3Cpath d='M-20-22c-12 2-14 22-8 34 3 6 12 4 13-4z' fill='%23262626'/%3E%3Cellipse cx='0' cy='-2' rx='13' ry='10' fill='%23fff' stroke='%23262626' stroke-width='3'/%3E%3Cellipse cx='0' cy='-8' rx='5' ry='4' fill='%23262626'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#faf6ee; --bg2:#f3ecdc; --card:#ffffff; --ink:#2b2826; --soft:#8d877d;
+  --red:#e23b2e; --redd:#c92f24; --yellow:#ffcf33; --sky:#7ec8f0; --green:#4cb286;
+  --line:#efe7d6; --shadow:0 8px 22px rgba(80,60,20,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"PingFang TC","Helvetica Neue",sans-serif;
+  background:linear-gradient(180deg,#fdfaf3,#f3ecdc);
+  color:var(--ink); line-height:1.55; padding-bottom:96px;
+  -webkit-text-size-adjust:100%;
+}
+input,select,textarea,button{font-family:inherit;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]),select,textarea{
+  width:100%; padding:13px 15px; border:1.5px solid var(--line);
+  border-radius:15px; background:#fffdf8; outline:none; font-weight:600;
+  transition:.15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px #e23b2e15}
+label{display:block;font-size:12.5px;font-weight:800;margin:0 0 7px 3px;color:var(--soft)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,246,238,.86);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:max(12px,env(safe-area-inset-top,0)) 18px 12px;
+  display:flex;align-items:center;gap:11px;
+}
+header .logo{width:38px;height:38px;flex:none}
+header h1{font-size:19px;font-weight:900;letter-spacing:.3px}
+header .sub{font-size:10.5px;font-weight:800;color:var(--soft);letter-spacing:1.5px;margin-top:-3px}
+header .rate{margin-left:auto;text-align:right;font-size:10.5px;font-weight:800;color:var(--soft);cursor:pointer}
+header .rate b{font-size:14px;display:block;color:var(--ink)}
+
+main{padding:18px 16px 0;max-width:560px;margin:0 auto}
+.page{display:none;animation:fade .3s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{
+  position:relative;background:var(--card);border-radius:26px;box-shadow:var(--shadow);
+  padding:22px 22px 20px;margin-bottom:18px;overflow:hidden;border:1px solid var(--line);
+}
+.hero .snoopy{position:absolute;right:8px;bottom:-6px;width:118px;opacity:.96}
+.hero .lbl{font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.5px}
+.hero .big{font-size:38px;font-weight:900;letter-spacing:-.5px;margin:1px 0;color:var(--ink)}
+.hero .twd{font-size:14px;font-weight:700;color:var(--red)}
+.hero .split{display:flex;gap:10px;margin-top:16px;max-width:62%}
+.hero .chip{flex:1;background:var(--bg);border-radius:14px;padding:9px 11px;font-size:11px;font-weight:800;color:var(--soft)}
+.hero .chip b{display:block;font-size:16px;margin-top:2px;color:var(--ink)}
+.hero.blue{background:linear-gradient(135deg,#eaf6fe,#fff)}
+.hero.blue .twd{color:var(--sky);filter:brightness(.85)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* segmented */
+.seg{display:flex;gap:8px;background:var(--bg);padding:5px;border-radius:16px;margin-bottom:14px}
+.seg button{
+  flex:1;padding:12px 0;border:none;border-radius:12px;background:transparent;
+  font-weight:800;font-size:15px;cursor:pointer;transition:.18s;color:var(--soft)
+}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(80,60,20,.12)}
+
+/* pills */
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{
+  border:1.5px solid var(--line);border-radius:30px;background:#fff;
+  padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)
+}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.cards-pick{display:flex;flex-wrap:wrap;gap:8px}
+.cards-pick button{
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;
+  padding:10px 13px;font-weight:800;font-size:13.5px;cursor:pointer;transition:.15s;
+  display:flex;align-items:center;gap:7px;color:var(--ink)
+}
+.cards-pick button.on{color:#fff;border-color:transparent}
+.cards-pick .dot{width:11px;height:11px;border-radius:50%}
+
+.btn{
+  width:100%;padding:16px;border:none;border-radius:18px;
+  background:var(--red);color:#fff;font-weight:900;font-size:16.5px;cursor:pointer;
+  box-shadow:0 8px 18px #e23b2e44;transition:.12s;letter-spacing:.5px;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 10px #e23b2e44}
+.btn.alt{background:var(--sky);box-shadow:0 8px 18px #7ec8f055;filter:brightness(.97)}
+.btn.dark{background:var(--ink);box-shadow:0 8px 18px #2b282644}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line);font-size:14px;padding:12px}
+
+/* expense list */
+.day-h{font-size:13px;font-weight:900;margin:22px 6px 10px;display:flex;justify-content:space-between;align-items:baseline;color:var(--soft)}
+.day-h b{color:var(--ink);font-size:14px}
+.exp{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:13px 14px;margin-bottom:11px;display:flex;align-items:center;gap:13px;box-shadow:0 4px 12px rgba(80,60,20,.06)
+}
+.exp .ic{font-size:23px;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px}
+.exp .mid{flex:1;min-width:0}
+.exp .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp .m{font-size:11px;font-weight:700;color:var(--soft);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exp .tag{padding:2px 9px;border-radius:20px;font-weight:800;font-size:10.5px;color:#fff}
+.exp .amt{text-align:right;flex:none}
+.exp .amt b{font-size:16px;font-weight:900}
+.exp .amt small{display:block;font-size:10px;color:var(--soft);font-weight:700}
+.exp .x{flex:none;border:none;background:none;font-size:16px;color:#d6cfc2;cursor:pointer;padding:4px}
+
+/* wishlist */
+.wish{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 12px rgba(80,60,20,.06);position:relative}
+.wish.done{opacity:.6}
+.wish .top{display:flex;align-items:flex-start;gap:11px}
+.wish .chk{width:27px;height:27px;flex:none;border:2px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;transition:.15s}
+.wish.done .chk{background:var(--green);border-color:var(--green)}
+.wish .nm{font-weight:900;font-size:16px}
+.wish.done .nm{text-decoration:line-through;text-decoration-color:#bbb}
+.wish .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;background:var(--bg);color:var(--soft);margin-left:7px}
+.wish .note{font-size:13.5px;color:#6b655c;margin:8px 0 0 38px;font-weight:600;white-space:pre-wrap}
+.wish .links{display:flex;gap:8px;margin:11px 0 0 38px;flex-wrap:wrap}
+.wish a.lk{font-size:12.5px;font-weight:800;text-decoration:none;color:#fff;background:var(--red);padding:7px 13px;border-radius:30px;display:inline-flex;gap:5px;align-items:center}
+.wish a.lk.map{background:var(--sky);filter:brightness(.97)}
+.wish .del{position:absolute;top:12px;right:13px;border:none;background:none;font-size:16px;color:#d6cfc2;cursor:pointer}
+
+.empty{text-align:center;padding:46px 20px;color:#b6ae9f;font-weight:700;font-size:14px}
+.empty svg{width:96px;margin-bottom:10px}
+
+/* tabs */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(255,253,248,.92);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));
+}
+nav button{
+  flex:1;max-width:180px;border:none;background:none;padding:8px 0 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11px;font-weight:800;color:#bdb6a8;transition:.16s;position:relative
+}
+nav button .ni{font-size:22px;transition:.18s}
+nav button.on{color:var(--ink)}
+nav button.on .ni{transform:translateY(-2px) scale(1.12)}
+nav button.on:after{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:3px;background:var(--red)}
+
+/* modal */
+.mask{position:fixed;inset:0;background:#2b282680;backdrop-filter:blur(2px);z-index:100;display:none;align-items:flex-end}
+.mask.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;margin:0 auto;border-radius:28px 28px 0 0;padding:22px 18px calc(26px + env(safe-area-inset-bottom,0));max-height:92vh;overflow-y:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grip{width:44px;height:5px;border-radius:3px;background:#ddd4c3;margin:-8px auto 16px}
+.sheet h3{font-size:18px;font-weight:900;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.sheet .close{margin-left:auto;border:none;background:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;color:var(--soft);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.fld{margin-bottom:15px}
+
+.mini{font-size:12px;font-weight:700;color:var(--soft);text-align:center;margin:8px 0 18px}
+.cur-prefix{position:relative}
+.cur-prefix:before{content:"₩";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:900;color:#cfc7b6;z-index:1}
+.amt-big{font-size:32px!important;font-weight:900!important;text-align:center;padding-left:46px!important;border-width:2px!important}
+
+.toast{position:fixed;left:50%;bottom:108px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:13px 24px;border-radius:30px;font-weight:800;font-size:14px;z-index:200;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px dashed #e2dac9;font-weight:700;font-size:14px}
+.settings-row:last-child{border:none}
+.del-card{font-size:13px;color:var(--red);font-weight:800;border:none;background:none;cursor:pointer}
+.dot{display:inline-block}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+    <g transform="translate(50 52)">
+      <ellipse cx="0" cy="12" rx="27" ry="23" fill="#fff" stroke="#262626" stroke-width="3.5"/>
+      <circle cx="0" cy="-14" r="25" fill="#fff" stroke="#262626" stroke-width="3.5"/>
+      <path d="M-21-22c-13 2-15 23-8 35 3 6 13 4 14-4z" fill="#262626"/>
+      <ellipse cx="0" cy="-1" rx="14" ry="11" fill="#fff" stroke="#262626" stroke-width="3.5"/>
+      <ellipse cx="0" cy="-8" rx="5.5" ry="4.5" fill="#262626"/>
+    </g>
+  </svg>
+  <div>
+    <h1>首爾趣</h1>
+    <div class="sub">SEOUL · WITH SNOOPY</div>
+  </div>
+  <div class="rate" onclick="openSettings()">₩ → NT$<b id="rateShow">÷43</b></div>
+</header>
+
+<main>
+
+<!-- ===== 記帳頁 ===== -->
+<section class="page on" id="p-money">
+  <div class="hero">
+    <div class="lbl">這趟總花費</div>
+    <div class="big" id="totKRW">₩0</div>
+    <div class="twd" id="totTWD">≈ NT$0</div>
+    <div class="split">
+      <div class="chip">💳 刷卡<b id="totCard">₩0</b></div>
+      <div class="chip">💵 現金<b id="totCash">₩0</b></div>
+    </div>
+    <!-- Snoopy sitting -->
+    <svg class="snoopy" viewBox="0 0 200 200" aria-hidden="true">
+      <ellipse cx="100" cy="188" rx="50" ry="9" fill="#000" opacity=".06"/>
+      <ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <ellipse cx="80" cy="180" rx="15" ry="9" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <ellipse cx="120" cy="180" rx="15" ry="9" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <path d="M150 132c14 4 22 14 18 24" fill="none" stroke="#262626" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="82" r="40" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <path d="M70 60c-22 3-26 38-13 58 6 9 21 6 23-7z" fill="#262626"/>
+      <ellipse cx="100" cy="100" rx="23" ry="18" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <ellipse cx="100" cy="90" rx="8" ry="6.5" fill="#262626"/>
+      <path d="M100 96c0 12-9 17-18 13M100 96c0 12 9 17 18 13" fill="none" stroke="#262626" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="86" cy="70" rx="3.4" ry="5" fill="#262626"/>
+      <ellipse cx="113" cy="70" rx="3.4" ry="5" fill="#262626"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>📒 花費紀錄</h2>
+    <button class="btn" onclick="openAdd()">＋ 記一筆</button>
+  </div>
+
+  <div id="expList"></div>
+</section>
+
+<!-- ===== 想去哪 ===== -->
+<section class="page" id="p-wish">
+  <div class="hero blue">
+    <div class="lbl">想去的口袋名單</div>
+    <div class="big"><span id="wishLeft">0</span> 個地方等你</div>
+    <div class="twd" id="wishDone">已征服 0 個 🚩</div>
+    <!-- doghouse + Woodstock -->
+    <svg class="snoopy" viewBox="0 0 200 200" aria-hidden="true" style="width:128px;bottom:0">
+      <ellipse cx="100" cy="190" rx="60" ry="9" fill="#000" opacity=".06"/>
+      <rect x="58" y="118" width="84" height="64" rx="6" fill="#e23b2e"/>
+      <rect x="58" y="118" width="84" height="11" fill="#c92f24"/>
+      <polygon points="44,122 156,122 100,74" fill="#c92f24"/>
+      <polygon points="100,74 156,122 142,122 100,86" fill="#a82319"/>
+      <path d="M82 182v-30a18 18 0 0 1 36 0v30z" fill="#7a1810"/>
+      <!-- Woodstock -->
+      <g transform="translate(150 96)">
+        <ellipse cx="0" cy="6" rx="13" ry="11" fill="#ffcf33" stroke="#262626" stroke-width="3"/>
+        <path d="M-3-8l-4-9M2-9l0-10M6-7l4-9" stroke="#ffcf33" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="-3" cy="3" r="2.3" fill="#262626"/>
+        <path d="M-11 5l-8 2 8 3" fill="#ffcf33" stroke="#262626" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+  <div class="card">
+    <h2>📍 我的口袋清單</h2>
+    <button class="btn alt" onclick="openWish()">＋ 加一個想去的地方</button>
+    <div class="mini" style="margin:12px 0 0">小紅書 / IG 看到不錯的，貼連結進來就好 🔗</div>
+  </div>
+  <div id="filterWish" class="cats" style="margin-bottom:16px"></div>
+  <div id="wishList"></div>
+</section>
+
+<!-- ===== 要買 ===== -->
+<section class="page" id="p-buy">
+  <div class="hero" style="background:linear-gradient(135deg,#fff2e0,#fff)">
+    <div class="lbl">購物清單</div>
+    <div class="big"><span id="buyLeft">0</span> 樣還沒買</div>
+    <div class="twd" style="color:#ff8c00">已入手 <span id="buyDone">0</span> 樣 · 預算 <span id="buyBudget">₩0</span></div>
+    <svg class="snoopy" viewBox="0 0 200 200" aria-hidden="true" style="width:120px;bottom:-4px">
+      <ellipse cx="100" cy="188" rx="48" ry="9" fill="#000" opacity=".06"/>
+      <!-- shopping bag -->
+      <path d="M58 96h84l-8 86H66z" fill="#ff8c00"/>
+      <path d="M58 96h84l-3 14H61z" fill="#e67a00"/>
+      <path d="M80 96c0-16 8-26 20-26s20 10 20 26" fill="none" stroke="#e67a00" stroke-width="6"/>
+      <!-- snoopy peeking -->
+      <circle cx="100" cy="74" r="30" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <path d="M78 58c-16 2-19 28-9 43 5 7 16 4 17-6z" fill="#262626"/>
+      <ellipse cx="100" cy="86" rx="17" ry="13" fill="#fff" stroke="#262626" stroke-width="4"/>
+      <ellipse cx="100" cy="79" rx="6" ry="5" fill="#262626"/>
+      <ellipse cx="89" cy="66" rx="2.7" ry="4" fill="#262626"/>
+      <ellipse cx="110" cy="66" rx="2.7" ry="4" fill="#262626"/>
+    </svg>
+  </div>
+  <div class="card">
+    <h2>🛍️ 想買的東西</h2>
+    <button class="btn" style="background:#ff8c00;box-shadow:0 8px 18px #ff8c0044" onclick="openBuy()">＋ 加一樣要買的</button>
+  </div>
+  <div id="buyList"></div>
+</section>
+
+</main>
+
+<!-- ===== tabs ===== -->
+<nav>
+  <button class="on" data-p="p-money" onclick="go(this)"><span class="ni">💸</span>記帳</button>
+  <button data-p="p-buy" onclick="go(this)"><span class="ni">🛍️</span>要買</button>
+  <button data-p="p-wish" onclick="go(this)"><span class="ni">🗺️</span>想去哪</button>
+</nav>
+
+<!-- ===== 新增花費 ===== -->
+<div class="mask" id="m-add"><div class="sheet">
+  <div class="grip"></div>
+  <h3>🍜 記一筆花費 <button class="close" onclick="closeM('m-add')">×</button></h3>
+  <div class="fld cur-prefix">
+    <input id="a-amt" class="amt-big" type="number" inputmode="decimal" placeholder="0" oninput="previewTWD()">
+  </div>
+  <div class="mini" id="a-twd">≈ NT$0</div>
+  <div class="seg">
+    <button id="pay-card" class="on" onclick="setPay('card')">💳 刷卡</button>
+    <button id="pay-cash" onclick="setPay('cash')">💵 現金</button>
+  </div>
+  <div class="fld" id="cardBox">
+    <label>用哪張卡？</label>
+    <div class="cards-pick" id="cardPick"></div>
+  </div>
+  <div class="fld">
+    <label>買了什麼？</label>
+    <input id="a-name" placeholder="例如：弘大烤肉、Gentle Monster 墨鏡">
+  </div>
+  <div class="fld">
+    <label>分類</label>
+    <div class="cats" id="catPick"></div>
+  </div>
+  <div class="fld">
+    <label>日期</label>
+    <input id="a-date" type="date">
+  </div>
+  <button class="btn" onclick="saveExp()">存起來！</button>
+</div></div>
+
+<!-- ===== 新增願望 ===== -->
+<div class="mask" id="m-wish"><div class="sheet">
+  <div class="grip"></div>
+  <h3>📍 想去的地方 <button class="close" onclick="closeM('m-wish')">×</button></h3>
+  <div class="fld">
+    <label>地點名稱</label>
+    <input id="w-name" placeholder="例如：Nudake 甜點、성수동 咖啡街">
+  </div>
+  <div class="fld">
+    <label>分類</label>
+    <div class="cats" id="wcatPick"></div>
+  </div>
+  <div class="fld">
+    <label>小紅書 / IG / 網站連結（可留空）</label>
+    <input id="w-link" type="url" placeholder="貼上連結 https://...">
+  </div>
+  <div class="fld">
+    <label>備註（地址、想吃什麼、營業時間…）</label>
+    <textarea id="w-note" rows="3" placeholder="隨手記～"></textarea>
+  </div>
+  <button class="btn alt" onclick="saveWish()">加入清單！</button>
+</div></div>
+
+<!-- ===== 新增要買 ===== -->
+<div class="mask" id="m-buy"><div class="sheet">
+  <div class="grip"></div>
+  <h3>🛍️ 想買的東西 <button class="close" onclick="closeM('m-buy')">×</button></h3>
+  <div class="fld">
+    <label>品項</label>
+    <input id="b-name" placeholder="例如：NB 990v6、Tamburins 香水">
+  </div>
+  <div class="fld">
+    <label>預估價格（₩，可留空）</label>
+    <input id="b-price" type="number" inputmode="decimal" placeholder="0" oninput="previewBuyTWD()">
+    <div class="mini" id="b-twd" style="margin:7px 0 0;text-align:left">≈ NT$0</div>
+  </div>
+  <div class="fld">
+    <label>備註（給誰、尺寸、顏色…）</label>
+    <input id="b-note" placeholder="例如：送妹妹、US9、黑色">
+  </div>
+  <div class="fld">
+    <label>參考連結（小紅書 / 官網，可留空）</label>
+    <input id="b-link" type="url" placeholder="貼上連結 https://...">
+  </div>
+  <button class="btn" style="background:#ff8c00;box-shadow:0 8px 18px #ff8c0044" onclick="saveBuy()">加入清單！</button>
+</div></div>
+
+<!-- ===== 設定 ===== -->
+<div class="mask" id="m-set"><div class="sheet">
+  <div class="grip"></div>
+  <h3>⚙️ 設定 <button class="close" onclick="closeM('m-set')">×</button></h3>
+  <div class="fld">
+    <label>匯率除數：₩ ÷ 這個數字 = 台幣</label>
+    <input id="s-rate" type="number" step="0.1" inputmode="decimal" placeholder="43">
+    <div class="mini" style="margin-top:7px">現在韓元大約 ÷ 43。例：₩10,000 ≈ NT$233。</div>
+  </div>
+  <div class="card" style="box-shadow:none;margin:0 0 16px;background:#fff">
+    <h2>💳 我的卡片</h2>
+    <div id="cardMgr"></div>
+    <div class="row" style="margin-top:12px">
+      <input id="newCardName" placeholder="新卡片名稱">
+      <button class="btn ghost" style="flex:.5" onclick="addCard()">新增</button>
+    </div>
+  </div>
+  <button class="btn ghost" onclick="exportData()">📤 匯出備份（複製資料）</button>
+  <div style="height:10px"></div>
+  <button class="btn dark" onclick="closeM('m-set')">完成</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 資料 ============ */
+const LS={exp:'seoul_exp',wish:'seoul_wish',buy:'seoul_buy',cards:'seoul_cards',rate:'seoul_rate'};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let exps  = load(LS.exp, []);
+let wishes= load(LS.wish, []);
+let buys  = load(LS.buy, []);
+let cards = load(LS.cards, [
+  {name:'星宇',   color:'#b08d57'},
+  {name:'樂天',   color:'#e4002b'},
+  {name:'CUBE',  color:'#00b8a9'},
+  {name:'LINE PAY',color:'#06c755'},
+  {name:'其他',   color:'#8d877d'},
+]);
+let rate  = load(LS.rate, 43);
+
+const CATS=[
+  {k:'food', e:'🍜',n:'美食',  c:'#e23b2e',bg:'#fdeceb'},
+  {k:'cafe', e:'☕',n:'咖啡',  c:'#a9744f',bg:'#f3ebe4'},
+  {k:'shop', e:'🛍️',n:'購物',  c:'#ff8c00',bg:'#fff1df'},
+  {k:'shoes',e:'👟',n:'鞋/服飾',c:'#7c4dff',bg:'#efeaff'},
+  {k:'spot', e:'🎡',n:'景點',  c:'#7ec8f0',bg:'#e8f5fd'},
+  {k:'trans',e:'🚇',n:'交通',  c:'#4cb286',bg:'#e7f6ef'},
+  {k:'other',e:'✨',n:'其他',  c:'#8d877d',bg:'#f1efe9'},
+];
+const catOf=k=>CATS.find(c=>c.k===k)||CATS[CATS.length-1];
+
+const $=id=>document.getElementById(id);
+const won=n=>'₩'+Math.round(n).toLocaleString();
+const ntd=n=>'NT$'+Math.round(n/rate).toLocaleString();
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1600)}
+function go(b){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(b.dataset.p).classList.add('on');
+  window.scrollTo(0,0);
+}
+function openM(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
+function closeM(id){$(id).classList.remove('on');document.body.style.overflow=''}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+
+/* ============ 記帳 ============ */
+let curPay='card',curCat='food',curCard=0;
+function openAdd(){
+  curPay='card';curCat='food';curCard=0;
+  $('a-amt').value='';$('a-name').value='';
+  $('a-date').value=new Date().toISOString().slice(0,10);
+  $('a-twd').textContent='≈ NT$0';
+  renderCardPick();renderCatPick();setPay('card');
+  openM('m-add');setTimeout(()=>$('a-amt').focus(),320);
+}
+function setPay(p){curPay=p;$('pay-card').classList.toggle('on',p==='card');$('pay-cash').classList.toggle('on',p==='cash');$('cardBox').style.display=p==='card'?'block':'none'}
+function renderCardPick(){
+  $('cardPick').innerHTML=cards.map((c,i)=>
+    `<button class="${i===curCard?'on':''}" style="${i===curCard?'background:'+c.color:''}" onclick="curCard=${i};renderCardPick()"><span class="dot" style="width:11px;height:11px;border-radius:50%;background:${c.color}"></span>${esc(c.name)}</button>`).join('');
+}
+function renderCatPick(){$('catPick').innerHTML=CATS.map(c=>`<button class="${c.k===curCat?'on':''}" onclick="curCat='${c.k}';renderCatPick()">${c.e} ${c.n}</button>`).join('')}
+function previewTWD(){$('a-twd').textContent='≈ '+ntd(parseFloat($('a-amt').value)||0)}
+function saveExp(){
+  const amt=parseFloat($('a-amt').value)||0;
+  if(amt<=0){toast('金額要填一下喔 🐾');return}
+  exps.push({id:Date.now(),amt,pay:curPay,cat:curCat,card:curPay==='card'?(cards[curCard]?.name||''):'',name:$('a-name').value.trim()||catOf(curCat).n,date:$('a-date').value||new Date().toISOString().slice(0,10)});
+  save(LS.exp,exps);closeM('m-add');renderMoney();toast('記好囉！🐶');
+}
+function delExp(id){if(!confirm('刪掉這筆？'))return;exps=exps.filter(e=>e.id!==id);save(LS.exp,exps);renderMoney()}
+function renderMoney(){
+  const tot=exps.reduce((s,e)=>s+e.amt,0);
+  const card=exps.filter(e=>e.pay==='card').reduce((s,e)=>s+e.amt,0);
+  $('totKRW').textContent=won(tot);$('totTWD').textContent='≈ '+ntd(tot);
+  $('totCard').textContent=won(card);$('totCash').textContent=won(tot-card);
+  if(!exps.length){$('expList').innerHTML=emptyArt('還沒有花費紀錄','按上面「記一筆」開始吧！');return}
+  const byDay={};exps.forEach(e=>{(byDay[e.date]=byDay[e.date]||[]).push(e)});
+  let html='';
+  Object.keys(byDay).sort().reverse().forEach(d=>{
+    const list=byDay[d].sort((a,b)=>b.id-a.id);
+    const dt=list.reduce((s,e)=>s+e.amt,0);
+    html+=`<div class="day-h"><span>${fmtDay(d)}</span><b>${won(dt)}</b></div>`;
+    list.forEach(e=>{
+      const c=catOf(e.cat);
+      const tag=e.pay==='card'?`<span class="tag" style="background:#2b2826">💳 ${esc(e.card||'卡')}</span>`:`<span class="tag" style="background:#4cb286">💵 現金</span>`;
+      html+=`<div class="exp"><div class="ic" style="background:${c.bg}">${c.e}</div><div class="mid"><div class="t">${esc(e.name)}</div><div class="m">${tag}<span>${c.n}</span></div></div><div class="amt"><b>${won(e.amt)}</b><small>${ntd(e.amt)}</small></div><button class="x" onclick="delExp(${e.id})">✕</button></div>`;
+    });
+  });
+  $('expList').innerHTML=html;
+}
+function fmtDay(d){
+  const dt=new Date(d+'T00:00:00');const w=['日','一','二','三','四','五','六'][dt.getDay()];
+  const today=new Date().toISOString().slice(0,10);
+  return `${dt.getMonth()+1}/${dt.getDate()} (${w})${d===today?' · 今天':''}`;
+}
+
+/* ============ 願望 ============ */
+let wcat='spot',wishFilter='all';
+function openWish(){wcat='spot';$('w-name').value='';$('w-link').value='';$('w-note').value='';renderWcatPick();openM('m-wish');setTimeout(()=>$('w-name').focus(),320)}
+function renderWcatPick(){$('wcatPick').innerHTML=CATS.filter(c=>c.k!=='trans').map(c=>`<button class="${c.k===wcat?'on':''}" onclick="wcat='${c.k}';renderWcatPick()">${c.e} ${c.n}</button>`).join('')}
+function saveWish(){
+  const name=$('w-name').value.trim();if(!name){toast('地點名稱填一下 🐾');return}
+  let link=$('w-link').value.trim();if(link&&!/^https?:\/\//.test(link))link='https://'+link;
+  wishes.push({id:Date.now(),name,cat:wcat,link,note:$('w-note').value.trim(),done:false});
+  save(LS.wish,wishes);closeM('m-wish');renderWish();toast('加好了！想去就出發 🚩');
+}
+function toggleWish(id){const w=wishes.find(x=>x.id===id);if(w){w.done=!w.done;save(LS.wish,wishes);renderWish()}}
+function delWish(id){if(!confirm('刪掉這個地方？'))return;wishes=wishes.filter(w=>w.id!==id);save(LS.wish,wishes);renderWish()}
+function renderWish(){
+  $('wishLeft').textContent=wishes.filter(w=>!w.done).length;
+  $('wishDone').textContent=`已征服 ${wishes.filter(w=>w.done).length} 個 🚩`;
+  const used=[...new Set(wishes.map(w=>w.cat))];
+  $('filterWish').innerHTML=`<button class="${wishFilter==='all'?'on':''}" onclick="wishFilter='all';renderWish()">全部</button>`+CATS.filter(c=>used.includes(c.k)).map(c=>`<button class="${wishFilter===c.k?'on':''}" onclick="wishFilter='${c.k}';renderWish()">${c.e} ${c.n}</button>`).join('');
+  let list=wishes.slice().sort((a,b)=>a.done-b.done||b.id-a.id);
+  if(wishFilter!=='all')list=list.filter(w=>w.cat===wishFilter);
+  if(!list.length){$('wishList').innerHTML=emptyArt('清單空空的～','把小紅書收藏的地方加進來！');return}
+  $('wishList').innerHTML=list.map(w=>{
+    const c=catOf(w.cat);const map=`https://www.google.com/maps/search/${encodeURIComponent(w.name+' 서울')}`;
+    return `<div class="wish ${w.done?'done':''}"><button class="del" onclick="delWish(${w.id})">🗑️</button><div class="top"><div class="chk" onclick="toggleWish(${w.id})">${w.done?'✓':''}</div><div style="flex:1"><span class="nm">${esc(w.name)}</span><span class="badge">${c.e} ${c.n}</span></div></div>${w.note?`<div class="note">${esc(w.note)}</div>`:''}<div class="links">${w.link?`<a class="lk" href="${esc(w.link)}" target="_blank" rel="noopener">🔗 看連結</a>`:''}<a class="lk map" href="${map}" target="_blank" rel="noopener">📍 地圖</a></div></div>`;
+  }).join('');
+}
+
+/* ============ 要買 ============ */
+function openBuy(){$('b-name').value='';$('b-price').value='';$('b-note').value='';$('b-link').value='';$('b-twd').textContent='≈ NT$0';openM('m-buy');setTimeout(()=>$('b-name').focus(),320)}
+function previewBuyTWD(){$('b-twd').textContent='≈ '+ntd(parseFloat($('b-price').value)||0)}
+function saveBuy(){
+  const name=$('b-name').value.trim();if(!name){toast('品項填一下 🐾');return}
+  let link=$('b-link').value.trim();if(link&&!/^https?:\/\//.test(link))link='https://'+link;
+  buys.push({id:Date.now(),name,price:parseFloat($('b-price').value)||0,note:$('b-note').value.trim(),link,done:false});
+  save(LS.buy,buys);closeM('m-buy');renderBuy();toast('加好了！去掃貨 🛍️');
+}
+function toggleBuy(id){const b=buys.find(x=>x.id===id);if(b){b.done=!b.done;save(LS.buy,buys);renderBuy()}}
+function delBuy(id){if(!confirm('刪掉這項？'))return;buys=buys.filter(b=>b.id!==id);save(LS.buy,buys);renderBuy()}
+function renderBuy(){
+  $('buyLeft').textContent=buys.filter(b=>!b.done).length;
+  $('buyDone').textContent=buys.filter(b=>b.done).length;
+  $('buyBudget').textContent=won(buys.filter(b=>!b.done).reduce((s,b)=>s+(b.price||0),0));
+  let list=buys.slice().sort((a,b)=>a.done-b.done||b.id-a.id);
+  if(!list.length){$('buyList').innerHTML=emptyArt('清單空空的～','想買什麼先記下來！');return}
+  $('buyList').innerHTML=list.map(b=>{
+    const price=b.price?`<span class="badge" style="background:#fff1df;color:#e67a00">₩${Math.round(b.price).toLocaleString()} · ${ntd(b.price)}</span>`:'';
+    return `<div class="wish ${b.done?'done':''}"><button class="del" onclick="delBuy(${b.id})">🗑️</button><div class="top"><div class="chk" onclick="toggleBuy(${b.id})">${b.done?'✓':''}</div><div style="flex:1"><span class="nm">${esc(b.name)}</span>${price}</div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:''}${b.link?`<div class="links"><a class="lk" style="background:#ff8c00" href="${esc(b.link)}" target="_blank" rel="noopener">🔗 看連結</a></div>`:''}</div>`;
+  }).join('');
+}
+
+/* ============ 設定 ============ */
+function openSettings(){
+  $('s-rate').value=rate;
+  $('s-rate').oninput=()=>{const v=parseFloat($('s-rate').value);if(v>0){rate=v;save(LS.rate,rate);$('rateShow').textContent='÷'+v;renderMoney()}};
+  renderCardMgr();openM('m-set');
+}
+function renderCardMgr(){
+  $('cardMgr').innerHTML=cards.map((c,i)=>`<div class="settings-row"><span><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${c.color};vertical-align:-1px;margin-right:8px"></span>${esc(c.name)}</span><button class="del-card" onclick="delCard(${i})">移除</button></div>`).join('')||'<div class="mini" style="margin:0">還沒有卡片</div>';
+}
+const palette=['#e23b2e','#7ec8f0','#4cb286','#ff8c00','#7c4dff','#ffcf33','#2b2826','#a9744f'];
+function addCard(){const n=$('newCardName').value.trim();if(!n)return;cards.push({name:n,color:palette[cards.length%palette.length]});save(LS.cards,cards);$('newCardName').value='';renderCardMgr()}
+function delCard(i){cards.splice(i,1);save(LS.cards,cards);renderCardMgr()}
+function exportData(){const d=JSON.stringify({exps,wishes,buys,cards,rate});if(navigator.clipboard){navigator.clipboard.writeText(d);toast('已複製到剪貼簿 📋')}else{prompt('複製這段保存：',d)}}
+
+/* ============ 空狀態插圖 ============ */
+function emptyArt(t,s){
+  return `<div class="empty"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="150" rx="42" ry="36" fill="#fff" stroke="#d8d0c2" stroke-width="4"/><circle cx="100" cy="82" r="40" fill="#fff" stroke="#d8d0c2" stroke-width="4"/><path d="M70 60c-22 3-26 38-13 58 6 9 21 6 23-7z" fill="#d8d0c2"/><ellipse cx="100" cy="100" rx="23" ry="18" fill="#fff" stroke="#d8d0c2" stroke-width="4"/><ellipse cx="100" cy="90" rx="8" ry="6.5" fill="#c7bfb1"/><path d="M86 70q0 0 0 0" /><circle cx="86" cy="71" r="3.4" fill="#c7bfb1"/><circle cx="113" cy="71" r="3.4" fill="#c7bfb1"/><path d="M100 96c0 12-9 17-18 13M100 96c0 12 9 17 18 13" fill="none" stroke="#d8d0c2" stroke-width="3" stroke-linecap="round"/></svg><div style="font-weight:900;color:#9a9384;font-size:15px">${t}</div><div>${s}</div></div>`;
+}
+
+/* ============ 點外圍關閉視窗 ============ */
+document.querySelectorAll('.mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM(m.id)}));
+
+/* ============ 啟動 ============ */
+$('rateShow').textContent='÷'+rate;
+renderMoney();renderBuy();renderWish();
+</script>
+</body>
+</html>
